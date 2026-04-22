@@ -1,65 +1,95 @@
 import Image from "next/image";
+import Link from "next/link";
+import { products } from "@/lib/data";
 
 export default function Home() {
+  const featuredProducts = products.slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col gap-24 pb-24">
+      {/* Hero Section */}
+      <section className="relative h-[80vh] w-full flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/hero.png"
+            alt="Ghoststock Hero"
+            fill
+            className="object-cover opacity-40 brightness-50"
+            priority
+          />
+        </div>
+        <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-3xl">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter uppercase mb-6 text-white drop-shadow-lg">
+            Embrace the Shadows
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-xl">
+            Premium high-contrast streetwear. Designed for the minimalists, the night walkers, and the avant-garde.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/shop"
+            className="bg-white text-black px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Shop the Collection
+          </Link>
         </div>
-      </main>
+      </section>
+
+      {/* Featured Products */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="flex justify-between items-end mb-8">
+          <h2 className="text-3xl font-bold tracking-tighter uppercase">Featured Drops</h2>
+          <Link href="/shop" className="text-sm uppercase tracking-wider text-muted hover:text-foreground border-b border-muted pb-1 transition-all">
+            View All
+          </Link>
+        </div>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {featuredProducts.map((product) => (
+            <Link href={`/product/${product.id}`} key={product.id} className="group flex flex-col gap-4">
+              <div className="relative aspect-[3/4] overflow-hidden bg-accent">
+                <Image
+                  src={product.images[0]}
+                  alt={product.name}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex justify-between items-start">
+                <div>
+                  <h3 className="font-medium text-sm tracking-wide">{product.name}</h3>
+                  <p className="text-muted text-sm capitalize">{product.category}</p>
+                </div>
+                <span className="font-medium text-sm">${product.price}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <h2 className="text-3xl font-bold tracking-tighter uppercase mb-8">Categories</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-[60vh] md:h-[40vh]">
+          <Link href="/shop?category=jackets" className="relative group overflow-hidden bg-accent">
+            <Image src="/images/jackets.png" alt="Jackets" fill className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-white text-2xl font-bold uppercase tracking-widest drop-shadow-md">Jackets</span>
+            </div>
+          </Link>
+          <Link href="/shop?category=hoodies" className="relative group overflow-hidden bg-accent">
+            <Image src="/images/hoodies.png" alt="Hoodies" fill className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-white text-2xl font-bold uppercase tracking-widest drop-shadow-md">Hoodies</span>
+            </div>
+          </Link>
+          <Link href="/shop?category=accessories" className="relative group overflow-hidden bg-accent">
+            <Image src="/images/accessories.png" alt="Accessories" fill className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-white text-2xl font-bold uppercase tracking-widest drop-shadow-md">Accessories</span>
+            </div>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
